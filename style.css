@@ -1,0 +1,226 @@
+/* ESAIP FPS — site de présentation.
+   Palette tirée du jeu : façades claires, ardoise des toits, pelouse, et le jaune de l'interface.
+   Les panneaux reprennent la signalétique du campus (lettres des bâtiments dans des carrés jaunes). */
+
+:root {
+  --facade: #eef1ef;
+  --ciel: #c3cdd6;
+  --ardoise: #2f3a4a;
+  --ardoise-clair: #46546a;
+  --pelouse: #6f9460;
+  --signal: #ffd633;
+  --laque: #4e0c10;
+  --or: #e8b44a;
+  --texte: #1f2733;
+  --texte-doux: #4c5868;
+
+  --display: "Bungee", "Arial Black", sans-serif;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+
+  --mesure: 62ch;
+  --page: min(1140px, 100% - 3rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+body {
+  margin: 0;
+  background: var(--facade);
+  color: var(--texte);
+  font: 1.0625rem/1.6 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+a { color: inherit; text-underline-offset: 0.2em; }
+a:focus-visible, .button:focus-visible {
+  outline: 3px solid var(--signal);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--ardoise);
+}
+
+h1, h2, h3 { margin: 0; line-height: 1.05; }
+h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 4.2vw, 3rem);
+  color: var(--ardoise);
+}
+h3 { font-size: 1.35rem; font-weight: 700; }
+p { margin: 0 0 1em; max-width: var(--mesure); }
+
+.skip {
+  position: absolute; left: 1rem; top: -4rem; z-index: 10;
+  background: var(--signal); color: var(--ardoise); padding: 0.6rem 1rem; font-weight: 700;
+}
+.skip:focus { top: 1rem; }
+
+/* Lettres de bâtiment : le carré jaune de la signalétique et de la minicarte du jeu. */
+.letter {
+  display: inline-grid; place-items: center;
+  width: 2.4rem; height: 2.4rem; flex: none;
+  background: var(--signal); color: var(--ardoise);
+  font: 1.35rem/1 var(--display);
+}
+.letter-dark { background: var(--ciel); }
+
+/* Boutons */
+.button {
+  display: inline-flex; align-items: baseline; gap: 0.6em;
+  padding: 0.85rem 1.4rem;
+  background: var(--signal); color: var(--ardoise);
+  font-weight: 700; font-size: 1.05rem; text-decoration: none;
+  border-bottom: 4px solid #c9a51d;
+  transition: transform 0.12s ease, border-bottom-width 0.12s ease;
+}
+.button:hover { transform: translateY(-1px); }
+.button:active { transform: translateY(2px); border-bottom-width: 2px; }
+.size { font-weight: 400; opacity: 0.75; font-size: 0.9em; }
+.size:empty { display: none; }
+
+.fine { font-size: 0.9rem; color: var(--texte-doux); }
+
+/* ---------- Ouverture ---------- */
+.hero {
+  position: relative;
+  min-height: min(92vh, 900px);
+  display: grid; align-items: end;
+  padding: 2rem max(1.5rem, calc((100% - 1140px) / 2));
+  overflow: hidden;
+  background: var(--ciel);
+}
+.hero-img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; object-fit: cover; object-position: 55% 40%;
+}
+.plate {
+  position: relative;
+  width: min(36rem, 100%);
+  background: var(--ardoise); color: #fff;
+  padding: 1.6rem 1.8rem 1.4rem;
+  box-shadow: 0 1.2rem 0 -0.6rem rgba(47, 58, 74, 0.35);
+  animation: pose 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) 0.15s both;
+}
+@keyframes pose {
+  from { transform: translateY(2rem); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+.plate-arrow { display: flex; gap: 0.35rem; margin: 0 0 1rem; }
+.plate-arrow .letter { width: 1.9rem; height: 1.9rem; font-size: 1.05rem; }
+.plate h1 {
+  font-family: var(--display); font-weight: 400;
+  font-size: clamp(3rem, 9vw, 5.6rem);
+  letter-spacing: 0.01em;
+  color: var(--signal);
+  margin-bottom: 0.9rem;
+}
+.lede { font-size: 1.15rem; color: #e6ebf0; }
+.cta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.4rem; margin: 1.4rem 0 0.8rem; }
+.quiet-link { color: #fff; }
+.plate .fine { color: #b6c1cd; margin: 0; }
+
+/* ---------- Sections ---------- */
+main > section { width: var(--page); margin-inline: auto; padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+.section-lede { color: var(--texte-doux); margin-top: 1rem; }
+
+/* Le terrain : texte + panneau directionnel */
+.terrain { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+.terrain-text h2 { margin-bottom: 1.2rem; }
+.signpost {
+  list-style: none; margin: 0; padding: 0.4rem 0;
+  background: var(--ardoise); color: #fff;
+  border-top: 6px solid var(--signal);
+}
+.signpost li { display: flex; gap: 1rem; align-items: flex-start; padding: 1rem 1.3rem; }
+.signpost li + li { border-top: 1px solid var(--ardoise-clair); }
+.signpost strong { display: block; font-size: 1.1rem; }
+.signpost span:not(.letter) { color: #c7d0da; font-size: 0.98rem; }
+
+/* Modes de jeu */
+.modes h2 { margin-bottom: 2.5rem; }
+.mode { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+.mode + .mode { margin-top: clamp(2.5rem, 6vw, 4.5rem); }
+.mode-flip { grid-template-columns: 1fr 1.25fr; }
+.mode-flip figure { order: 2; }
+.mode figure { margin: 0; border: 6px solid var(--ardoise); }
+.mode h3 { margin-bottom: 0.8rem; color: var(--ardoise); }
+
+/* Armurerie */
+.table-wrap { overflow-x: auto; margin-top: 1.8rem; }
+table { width: 100%; border-collapse: collapse; min-width: 34rem; }
+caption { text-align: left; font-size: 0.92rem; color: var(--texte-doux); padding-bottom: 0.6rem; }
+th, td { text-align: left; padding: 0.85rem 1rem; vertical-align: top; }
+thead th { font-size: 0.92rem; color: var(--texte-doux); font-weight: 700; border-bottom: 3px solid var(--ardoise); }
+tbody tr { border-bottom: 1px solid var(--ciel); }
+tbody th { font-weight: 700; color: var(--ardoise); white-space: nowrap; }
+td.num { font: 1.2rem/1.2 var(--display); color: var(--ardoise); }
+tbody td[colspan] { font-weight: 700; }
+
+/* Skin : bandeau laqué, seul passage sombre et chaud de la page */
+main > section.skin {
+  width: 100%; max-width: none;
+  display: grid; grid-template-columns: 1.15fr 1fr; align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding-inline: max(1.5rem, calc((100% - 1140px) / 2));
+  background: var(--laque); color: #f3e3d0;
+}
+.skin-img { margin: 0; background: #0d0f14; }
+.skin h2 { color: var(--or); margin-bottom: 1rem; }
+.rarity { color: var(--or); font-weight: 700; margin-bottom: 0.4rem; }
+
+/* Téléchargement */
+.platforms { list-style: none; margin: 2.2rem 0 1.5rem; padding: 0; display: grid; gap: 0; }
+.platform {
+  display: grid; grid-template-columns: 12rem auto 1fr; gap: 1rem 2rem; align-items: center;
+  padding: 1.5rem 0; border-top: 1px solid var(--ciel);
+}
+.platform:last-child { border-bottom: 1px solid var(--ciel); }
+.platform-head p { margin: 0.2rem 0 0; color: var(--texte-doux); font-size: 0.95rem; }
+.platform .button { justify-self: start; }
+.howto { margin: 0; font-size: 0.95rem; color: var(--texte-doux); }
+.platform.is-yours { background: linear-gradient(90deg, rgba(255, 214, 51, 0.18), transparent 70%); }
+.platform.is-yours h3::after {
+  content: "ton système"; margin-left: 0.6rem; padding: 0.1rem 0.5rem;
+  font: 700 0.75rem/1.5 var(--body); background: var(--ardoise); color: #fff; vertical-align: middle;
+}
+code { font-size: 0.92em; background: #dde3e8; padding: 0.1em 0.35em; }
+
+/* Touches : vraies touches de clavier en blocs */
+.keymap { display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: 1rem 2rem; margin: 2rem 0 0; }
+.keymap > div { display: flex; align-items: center; gap: 1rem; }
+.keymap dt { display: flex; gap: 0.3rem; flex: none; min-width: 7.6rem; }
+.keymap dd { margin: 0; }
+kbd {
+  display: inline-grid; place-items: center;
+  min-width: 2.2rem; height: 2.2rem; padding: 0 0.4rem;
+  background: #fff; color: var(--ardoise);
+  border: 2px solid var(--ardoise); border-bottom-width: 5px;
+  font: 700 0.95rem/1 var(--body);
+}
+kbd.wide { min-width: 3.6rem; }
+kbd.wider { min-width: 6rem; }
+
+/* Pied de page */
+.footer { position: relative; min-height: 22rem; display: grid; align-items: end; color: #fff; overflow: hidden; }
+.footer-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.footer-text {
+  position: relative; width: var(--page); margin: 0 auto 2rem;
+  background: rgba(47, 58, 74, 0.92); padding: 1.3rem 1.6rem;
+}
+.footer-text p:last-child { margin-bottom: 0; }
+
+/* ---------- Petits écrans ---------- */
+@media (max-width: 860px) {
+  .terrain, .mode, .mode-flip, main > section.skin { grid-template-columns: 1fr; }
+  .mode-flip figure { order: 0; }
+  .platform { grid-template-columns: 1fr; gap: 0.8rem; }
+  .hero { min-height: 88vh; padding: 1rem; }
+  .plate { padding: 1.3rem; }
+}

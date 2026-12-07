@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESAIP FPS — le campus en jeu de tir</title>
+<meta name="description" content="Un FPS en blocs sur le campus de l'ESAIP reproduit à l'échelle 1:1. Solo contre des bots ou en ligne entre amis. Gratuit pour Windows, Linux et macOS.">
+<meta property="og:title" content="ESAIP FPS">
+<meta property="og:description" content="Le campus de l'ESAIP, à l'échelle 1:1, en jeu de tir. Gratuit pour Windows, Linux et macOS.">
+<meta property="og:image" content="images/campus_drone.webp">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bungee&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip" href="#telecharger">Aller au téléchargement</a>
+
+<header class="hero">
+  <img class="hero-img" src="images/campus_drone.webp" alt="Le campus de l'ESAIP vu du ciel dans le jeu : château B, bâtiment E, bâtiment F, chapelle et parc boisé" width="1920" height="1200">
+  <div class="plate">
+    <p class="plate-arrow" aria-hidden="true"><span class="letter">E</span><span class="letter">B</span><span class="letter">A</span><span class="letter">F</span></p>
+    <h1>ESAIP FPS</h1>
+    <p class="lede">Le campus de Saint-Barthélemy-d'Anjou, reconstruit bloc par bloc à l'échelle 1:1. Affronte des bots dans le parc ou tes amis dans les couloirs du bâtiment E.</p>
+    <div class="cta">
+      <a class="button" id="main-download" href="#telecharger" data-platform="auto">Télécharger le jeu</a>
+      <a class="quiet-link" href="#telecharger">Windows, Linux et macOS</a>
+    </div>
+    <p class="fine" id="release-info">Gratuit, sans compte et sans installation.</p>
+  </div>
+</header>
+
+<main>
+
+<section class="terrain" aria-labelledby="terrain-titre">
+  <div class="terrain-text">
+    <h2 id="terrain-titre">Tu connais déjà la carte</h2>
+    <p>Les contours des bâtiments viennent d'OpenStreetMap, le relief des relevés de l'IGN, et chaque arbre du parc a été repéré sur les photos satellite. Les façades, les toits, les bancs et les lampadaires ont été refaits d'après des photos du vrai campus.</p>
+    <p>Résultat : le raccourci que tu prends entre deux cours marche aussi en partie.</p>
+  </div>
+  <ul class="signpost" aria-label="Bâtiments du campus dans le jeu">
+    <li><span class="letter">E</span><div><strong>Bâtiment E</strong><span>Le grand bâtiment, entrée principale et tour vitrée. Visitable, étages compris.</span></div></li>
+    <li><span class="letter">B</span><div><strong>Le château</strong><span>Ancien château des associations, avec sa tourelle et ses combles à la Mansart.</span></div></li>
+    <li><span class="letter">A</span><div><strong>Bâtiment A</strong><span>Désaffecté. Certains disent qu'on peut monter sur son toit.</span></div></li>
+    <li><span class="letter">F</span><div><strong>Bâtiment F</strong><span>Entrée vitrée côté parc, face à la chapelle.</span></div></li>
+    <li><span class="letter letter-dark">+</span><div><strong>La chapelle</strong><span>Fermée par un digicode. Le code traîne quelque part sur le campus.</span></div></li>
+  </ul>
+</section>
+
+<section class="modes" aria-labelledby="modes-titre">
+  <h2 id="modes-titre">Deux façons de jouer</h2>
+  <div class="mode">
+    <figure><img src="images/en_jeu_bot.webp" alt="Vue à la première personne : un bot en veste rouge dans l'allée du parc, le sniper doré en main" loading="lazy" width="1920" height="1200"></figure>
+    <div class="mode-text">
+      <h3>Solo, contre des bots</h3>
+      <p>Les bots patrouillent sur le campus. Quand l'un d'eux te repère, il prévient ses voisins, se décale pour ne pas rester une cible facile et recule quand il est blessé.</p>
+      <p>Avant de lancer, tu règles la partie : avec ou sans bots, de 1 à 12, quatre niveaux de Facile à Expert, et des munitions normales, une réserve infinie ou un chargeur qui ne se vide jamais.</p>
+    </div>
+  </div>
+  <div class="mode mode-flip">
+    <figure><img src="images/pre_salon_multi.webp" alt="Le pré-salon multijoueur : une partie hébergée, la liste des joueurs, le choix du personnage et de l'arme" loading="lazy" width="1920" height="1200"></figure>
+    <div class="mode-text">
+      <h3>En ligne, entre amis</h3>
+      <p>Un joueur héberge, les autres tapent son adresse IP et arrivent même en cours de partie. Ça marche en réseau local ou à distance avec Tailscale.</p>
+      <p>L'hôte vérifie chaque coup (distance, cadence de tir), ce qui limite la triche. Chacun réapparaît loin de ses adversaires, pour ne pas se faire abattre aussitôt.</p>
+    </div>
+  </div>
+</section>
+
+<section class="arsenal" aria-labelledby="arsenal-titre">
+  <h2 id="arsenal-titre">L'armurerie</h2>
+  <p class="section-lede">Tout le monde a 100 points de vie. Une balle dans la tête compte double, partout ailleurs elle compte normalement.</p>
+  <div class="table-wrap">
+    <table>
+      <caption>Balles pour éliminer un adversaire, de près</caption>
+      <thead>
+        <tr><th scope="col">Arme</th><th scope="col">À la tête</th><th scope="col">Au corps</th><th scope="col">Ce qu'il faut savoir</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Sniper</th><td class="num">1</td><td class="num">1</td><td>Lunette au clic droit, 1,4 s entre deux tirs</td></tr>
+        <tr><th scope="row">Kalash</th><td class="num">2</td><td class="num">4</td><td>Le recul fait monter la visée pendant la rafale</td></tr>
+        <tr><th scope="row">Desert Eagle</th><td class="num">1</td><td class="num">2</td><td>7 balles, perd de la force au-delà de 20 m</td></tr>
+        <tr><th scope="row">Claude Code</th><td class="num">1</td><td class="num">2</td><td>Tire des petits Claude en pixels qui explosent</td></tr>
+        <tr><th scope="row">Couteau</th><td colspan="2">2 coups</td><td>Couteau en main, tu cours 20 % plus vite</td></tr>
+        <tr><th scope="row">Grenade</th><td colspan="2">1 si elle tombe à tes pieds</td><td>2 par vie, explose au bout de 2,5 s</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="skin" aria-labelledby="skin-titre">
+  <figure class="skin-img"><img src="images/sniper_dragon.webp" alt="Le sniper avec le skin Dragon d'Anjou : laque rouge, ferrures dorées, dragon doré sur la crosse et flammes sur le garde-main" loading="lazy" width="960" height="540"></figure>
+  <div class="skin-text">
+    <p class="rarity">Skin légendaire</p>
+    <h2 id="skin-titre">Dragon d'Anjou</h2>
+    <p>Laque rouge sombre, métal bronze, lunette dorée. Sur la crosse, un dragon doré crache du feu ; sur le garde-main, les flammes filent vers le canon.</p>
+    <p>Il se choisit dans l'armurerie du pré-salon et reste sur ton sniper jusqu'à la fin de la partie.</p>
+  </div>
+</section>
+
+<section class="download" id="telecharger" aria-labelledby="dl-titre">
+  <h2 id="dl-titre">Télécharger</h2>
+  <p class="section-lede">Rien à installer : décompresse le dossier et lance le jeu. Les trois versions peuvent jouer ensemble en ligne.</p>
+  <ul class="platforms">
+    <li class="platform" data-os="windows">
+      <div class="platform-head">
+        <h3>Windows</h3>
+        <p>Windows 10 ou 11, 64 bits</p>
+      </div>
+      <a class="button" href="https://github.com/Odaxty/esaip-fps-jeu/releases/latest/download/ESAIP-FPS-Windows.zip">Télécharger pour Windows <span class="size" data-size="windows"></span></a>
+      <p class="howto">Au premier lancement, Windows peut afficher « Windows a protégé votre ordinateur » : clique sur <em>Informations complémentaires</em>, puis <em>Exécuter quand même</em>. Le jeu n'est pas signé, comme la plupart des jeux étudiants.</p>
+    </li>
+    <li class="platform" data-os="linux">
+      <div class="platform-head">
+        <h3>Linux</h3>
+        <p>64 bits (x86_64)</p>
+      </div>
+      <a class="button" href="https://github.com/Odaxty/esaip-fps-jeu/releases/latest/download/ESAIP-FPS-Linux.zip">Télécharger pour Linux <span class="size" data-size="linux"></span></a>
+      <p class="howto">Après décompression, rends le fichier exécutable : <code>chmod +x esaip-fps.x86_64</code>, puis lance-le.</p>
+    </li>
+    <li class="platform" data-os="macos">
+      <div class="platform-head">
+        <h3>macOS</h3>
+        <p>macOS 10.15 ou plus récent, Mac Intel et Apple Silicon</p>
+      </div>
+      <a class="button" href="https://github.com/Odaxty/esaip-fps-jeu/releases/latest/download/ESAIP-FPS-macOS.zip">Télécharger pour macOS <span class="size" data-size="macos"></span></a>
+      <p class="howto">Le jeu n'est pas notarié par Apple : fais un clic droit sur l'application, puis <em>Ouvrir</em>, et confirme. Il faut le faire une seule fois.</p>
+    </li>
+  </ul>
+  <p class="fine">Toutes les versions et les notes de mise à jour : <a href="https://github.com/Odaxty/esaip-fps-jeu/releases">page des versions</a>.</p>
+</section>
+
+<section class="keys" aria-labelledby="keys-titre">
+  <h2 id="keys-titre">Les touches</h2>
+  <p class="section-lede">Les touches suivent leur position sur le clavier : ZQSD en AZERTY, WASD en QWERTY.</p>
+  <dl class="keymap">
+    <div><dt><kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Se déplacer</dd></div>
+    <div><dt><kbd class="wide">Maj</kbd></dt><dd>Sprinter</dd></div>
+    <div><dt><kbd class="wider">Espace</kbd></dt><dd>Sauter</dd></div>
+    <div><dt><kbd class="wide">Clic</kbd></dt><dd>Tirer ou frapper</dd></div>
+    <div><dt><kbd class="wide">Clic dr.</kbd></dt><dd>Viser, lunette du sniper</dd></div>
+    <div><dt><kbd>R</kbd></dt><dd>Recharger</dd></div>
+    <div><dt><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></dt><dd>Couteau, arme, grenade (ou la molette)</dd></div>
+    <div><dt><kbd>E</kbd></dt><dd>Interagir (portes, digicode)</dd></div>
+    <div><dt><kbd>M</kbd></dt><dd>Carte du campus</dd></div>
+    <div><dt><kbd>T</kbd></dt><dd>Peindre un tag (maintenir pour choisir)</dd></div>
+    <div><dt><kbd>G</kbd><kbd>H</kbd></dt><dd>Emotes de ton personnage</dd></div>
+    <div><dt><kbd class="wide">Échap</kbd></dt><dd>Menu, changer d'arme</dd></div>
+  </dl>
+</section>
+
+</main>
+
+<footer class="footer">
+  <img src="images/parc.webp" alt="" class="footer-img" loading="lazy" width="1920" height="1200">
+  <div class="footer-text">
+    <p><strong>ESAIP FPS</strong> est un projet d'étudiants, fait avec le moteur Godot 4. Ce n'est pas un produit officiel de l'ESAIP.</p>
+    <p>Un bug ? Décris ce que tu faisais et ce qui s'est passé sur la <a href="https://github.com/Odaxty/esaip-fps-jeu/issues">page des signalements</a>.</p>
+  </div>
+</footer>
+
+<script src="main.js" defer></script>
+</body>
+</html>
