@@ -151,13 +151,31 @@
   </dl>
 </section>
 
+<section class="lan" id="reseau" aria-labelledby="lan-titre">
+  <h2 id="lan-titre">Jouer à plusieurs, sur le même réseau</h2>
+  <p class="section-lede">Jusqu'à 12 joueurs. Dans le jeu, le bouton <strong>?</strong> du menu Multijoueur rappelle ces étapes.</p>
+  <ol class="steps">
+    <li>Connectez-vous tous au <strong>même réseau</strong> : même Wi-Fi ou même box.</li>
+    <li>L'hôte cherche l'adresse IP de sa carte réseau. Sous Windows, il ouvre l'Invite de commandes, tape <code>ipconfig</code> et lit la ligne <strong>Adresse IPv4</strong> (par exemple 192.168.1.20).</li>
+    <li>L'hôte clique sur <strong>Héberger</strong>. Si Windows demande d'autoriser le jeu dans le pare-feu, il accepte pour les réseaux privés (le jeu utilise le port UDP 7777).</li>
+    <li>Les autres joueurs tapent cette adresse IP dans le champ « IP de l'hôte », puis cliquent sur <strong>Rejoindre</strong>.</li>
+  </ol>
+  <p class="fine">Ça ne marche pas ? Vérifie le pare-feu et que tout le monde est sur le même réseau (le Wi-Fi « invités » isole les appareils). Pour jouer à distance, un réseau privé virtuel comme Tailscale fait l'affaire.</p>
+</section>
+
+<section class="feedback" id="avis" aria-labelledby="avis-titre">
+  <h2 id="avis-titre">Ton avis compte</h2>
+  <p class="section-lede">Un bug, une idée, un truc qui t'a plu ? Dis-le-nous en deux minutes, sans compte.</p>
+  <p><a class="button" href="https://tally.so/r/8NKvoo" rel="noopener">Donner mon avis</a></p>
+</section>
+
 </main>
 
 <footer class="footer">
   <img src="images/parc.webp" alt="" class="footer-img" loading="lazy" width="1920" height="1200">
   <div class="footer-text">
     <p><strong>ESAIP FPS</strong> est un projet d'étudiants, fait avec le moteur Godot 4. Ce n'est pas un produit officiel de l'ESAIP.</p>
-    <p>Un bug ? Décris ce que tu faisais et ce qui s'est passé sur la <a href="https://github.com/Odaxty/esaip-fps-jeu/issues">page des signalements</a>.</p>
+    <p>Un bug ou une idée ? Réponds au <a href="https://tally.so/r/8NKvoo" rel="noopener">formulaire d'avis</a> (aucun compte requis).</p>
   </div>
 </footer>
 

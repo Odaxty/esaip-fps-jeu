@@ -224,3 +224,9 @@ kbd.wider { min-width: 6rem; }
   .hero { min-height: 88vh; padding: 1rem; }
   .plate { padding: 1.3rem; }
 }
+
+/* Réseau local et avis */
+.steps { margin: 1.5rem 0; max-width: var(--mesure); padding-left: 1.4rem; display: grid; gap: 0.9rem; }
+.steps li::marker { font-weight: 700; }
+.steps code { font-family: ui-monospace, Consolas, monospace; background: rgba(255, 255, 255, 0.08); padding: 0.1em 0.4em; border-radius: 4px; }
+.feedback .button { display: inline-block; }
