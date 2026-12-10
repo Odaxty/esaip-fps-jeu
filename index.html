@@ -23,7 +23,7 @@
   <div class="plate">
     <p class="plate-arrow" aria-hidden="true"><span class="letter">E</span><span class="letter">B</span><span class="letter">A</span><span class="letter">F</span></p>
     <h1>ESAIP FPS</h1>
-    <p class="lede">Le campus de Saint-Barthélemy-d'Anjou, reconstruit bloc par bloc à l'échelle 1:1. Affronte des bots dans le parc ou tes amis dans les couloirs du bâtiment E.</p>
+    <p class="lede">Le campus de l'ESAIP, reconstruit bloc par bloc à l'échelle 1:1. Un jeu de tir, seul ou entre amis.</p>
     <div class="cta">
       <a class="button" id="main-download" href="#telecharger" data-platform="auto">Télécharger le jeu</a>
       <a class="quiet-link" href="#telecharger">Windows, Linux et macOS</a>
@@ -34,75 +34,18 @@
 
 <main>
 
-<section class="terrain" aria-labelledby="terrain-titre">
-  <div class="terrain-text">
-    <h2 id="terrain-titre">Tu connais déjà la carte</h2>
-    <p>Les contours des bâtiments viennent d'OpenStreetMap, le relief des relevés de l'IGN, et chaque arbre du parc a été repéré sur les photos satellite. Les façades, les toits, les bancs et les lampadaires ont été refaits d'après des photos du vrai campus.</p>
-    <p>Résultat : le raccourci que tu prends entre deux cours marche aussi en partie.</p>
-  </div>
-  <ul class="signpost" aria-label="Bâtiments du campus dans le jeu">
-    <li><span class="letter">E</span><div><strong>Bâtiment E</strong><span>Le grand bâtiment, entrée principale et tour vitrée. Visitable, étages compris.</span></div></li>
-    <li><span class="letter">B</span><div><strong>Le château</strong><span>Ancien château des associations, avec sa tourelle et ses combles à la Mansart.</span></div></li>
-    <li><span class="letter">A</span><div><strong>Bâtiment A</strong><span>Désaffecté. Certains disent qu'on peut monter sur son toit.</span></div></li>
-    <li><span class="letter">F</span><div><strong>Bâtiment F</strong><span>Entrée vitrée côté parc, face à la chapelle.</span></div></li>
-    <li><span class="letter letter-dark">+</span><div><strong>La chapelle</strong><span>Fermée par un digicode. Le code traîne quelque part sur le campus.</span></div></li>
+<section class="facts" aria-label="Le jeu en bref">
+  <ul>
+    <li><strong>Le vrai campus</strong><span>Bâtiments, parc et relief à l'échelle 1:1.</span></li>
+    <li><strong>Solo ou à 12</strong><span>Contre des bots, ou en ligne entre amis.</span></li>
+    <li><strong>Gratuit</strong><span>Sans compte, sans installation.</span></li>
   </ul>
-</section>
-
-<section class="modes" aria-labelledby="modes-titre">
-  <h2 id="modes-titre">Deux façons de jouer</h2>
-  <div class="mode">
-    <figure><img src="images/en_jeu_bot.webp" alt="Vue à la première personne : un bot en veste rouge dans l'allée du parc, le sniper doré en main" loading="lazy" width="1920" height="1200"></figure>
-    <div class="mode-text">
-      <h3>Solo, contre des bots</h3>
-      <p>Les bots patrouillent sur le campus. Quand l'un d'eux te repère, il prévient ses voisins, se décale pour ne pas rester une cible facile et recule quand il est blessé.</p>
-      <p>Avant de lancer, tu règles la partie : avec ou sans bots, de 1 à 12, quatre niveaux de Facile à Expert, et des munitions normales, une réserve infinie ou un chargeur qui ne se vide jamais.</p>
-    </div>
-  </div>
-  <div class="mode mode-flip">
-    <figure><img src="images/pre_salon_multi.webp" alt="Le pré-salon multijoueur : une partie hébergée, la liste des joueurs, le choix du personnage et de l'arme" loading="lazy" width="1920" height="1200"></figure>
-    <div class="mode-text">
-      <h3>En ligne, entre amis</h3>
-      <p>Un joueur héberge, les autres tapent son adresse IP et arrivent même en cours de partie. Ça marche en réseau local ou à distance avec Tailscale.</p>
-      <p>L'hôte vérifie chaque coup (distance, cadence de tir), ce qui limite la triche. Chacun réapparaît loin de ses adversaires, pour ne pas se faire abattre aussitôt.</p>
-    </div>
-  </div>
-</section>
-
-<section class="arsenal" aria-labelledby="arsenal-titre">
-  <h2 id="arsenal-titre">L'armurerie</h2>
-  <p class="section-lede">Tout le monde a 100 points de vie. Une balle dans la tête compte double, partout ailleurs elle compte normalement.</p>
-  <div class="table-wrap">
-    <table>
-      <caption>Balles pour éliminer un adversaire, de près</caption>
-      <thead>
-        <tr><th scope="col">Arme</th><th scope="col">À la tête</th><th scope="col">Au corps</th><th scope="col">Ce qu'il faut savoir</th></tr>
-      </thead>
-      <tbody>
-        <tr><th scope="row">Sniper</th><td class="num">1</td><td class="num">1</td><td>Lunette au clic droit, 1,4 s entre deux tirs</td></tr>
-        <tr><th scope="row">Kalash</th><td class="num">2</td><td class="num">4</td><td>Le recul fait monter la visée pendant la rafale</td></tr>
-        <tr><th scope="row">Desert Eagle</th><td class="num">1</td><td class="num">2</td><td>7 balles, perd de la force au-delà de 20 m</td></tr>
-        <tr><th scope="row">Claude Code</th><td class="num">1</td><td class="num">2</td><td>Tire des petits Claude en pixels qui explosent</td></tr>
-        <tr><th scope="row">Couteau</th><td colspan="2">2 coups</td><td>Couteau en main, tu cours 20 % plus vite</td></tr>
-        <tr><th scope="row">Grenade</th><td colspan="2">1 si elle tombe à tes pieds</td><td>2 par vie, explose au bout de 2,5 s</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section class="skin" aria-labelledby="skin-titre">
-  <figure class="skin-img"><img src="images/sniper_dragon.webp" alt="Le sniper avec le skin Dragon d'Anjou : laque rouge, ferrures dorées, dragon doré sur la crosse et flammes sur le garde-main" loading="lazy" width="960" height="540"></figure>
-  <div class="skin-text">
-    <p class="rarity">Skin légendaire</p>
-    <h2 id="skin-titre">Dragon d'Anjou</h2>
-    <p>Laque rouge sombre, métal bronze, lunette dorée. Sur la crosse, un dragon doré crache du feu ; sur le garde-main, les flammes filent vers le canon.</p>
-    <p>Il se choisit dans l'armurerie du pré-salon et reste sur ton sniper jusqu'à la fin de la partie.</p>
-  </div>
+  <p class="discover">À vous de découvrir le reste.</p>
 </section>
 
 <section class="download" id="telecharger" aria-labelledby="dl-titre">
   <h2 id="dl-titre">Télécharger</h2>
-  <p class="section-lede">Rien à installer : décompresse le dossier et lance le jeu. Les trois versions peuvent jouer ensemble en ligne.</p>
+  <p class="section-lede">Décompresse le dossier et lance le jeu.</p>
   <ul class="platforms">
     <li class="platform" data-os="windows">
       <div class="platform-head">
@@ -129,43 +72,11 @@
       <p class="howto">Le jeu n'est pas notarié par Apple : fais un clic droit sur l'application, puis <em>Ouvrir</em>, et confirme. Il faut le faire une seule fois.</p>
     </li>
   </ul>
-  <p class="fine">Toutes les versions et les notes de mise à jour : <a href="https://github.com/Odaxty/esaip-fps-jeu/releases">page des versions</a>.</p>
-</section>
-
-<section class="keys" aria-labelledby="keys-titre">
-  <h2 id="keys-titre">Les touches</h2>
-  <p class="section-lede">Les touches suivent leur position sur le clavier : ZQSD en AZERTY, WASD en QWERTY.</p>
-  <dl class="keymap">
-    <div><dt><kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Se déplacer</dd></div>
-    <div><dt><kbd class="wide">Maj</kbd></dt><dd>Sprinter</dd></div>
-    <div><dt><kbd class="wider">Espace</kbd></dt><dd>Sauter</dd></div>
-    <div><dt><kbd class="wide">Clic</kbd></dt><dd>Tirer ou frapper</dd></div>
-    <div><dt><kbd class="wide">Clic dr.</kbd></dt><dd>Viser, lunette du sniper</dd></div>
-    <div><dt><kbd>R</kbd></dt><dd>Recharger</dd></div>
-    <div><dt><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></dt><dd>Couteau, arme, grenade (ou la molette)</dd></div>
-    <div><dt><kbd>E</kbd></dt><dd>Interagir (portes, digicode)</dd></div>
-    <div><dt><kbd>M</kbd></dt><dd>Carte du campus</dd></div>
-    <div><dt><kbd>T</kbd></dt><dd>Peindre un tag (maintenir pour choisir)</dd></div>
-    <div><dt><kbd>G</kbd><kbd>H</kbd></dt><dd>Emotes de ton personnage</dd></div>
-    <div><dt><kbd class="wide">Échap</kbd></dt><dd>Menu, changer d'arme</dd></div>
-  </dl>
-</section>
-
-<section class="lan" id="reseau" aria-labelledby="lan-titre">
-  <h2 id="lan-titre">Jouer à plusieurs, sur le même réseau</h2>
-  <p class="section-lede">Jusqu'à 12 joueurs. Dans le jeu, le bouton <strong>?</strong> du menu Multijoueur rappelle ces étapes.</p>
-  <ol class="steps">
-    <li>Connectez-vous tous au <strong>même réseau</strong> : même Wi-Fi ou même box.</li>
-    <li>L'hôte cherche l'adresse IP de sa carte réseau. Sous Windows, il ouvre l'Invite de commandes, tape <code>ipconfig</code> et lit la ligne <strong>Adresse IPv4</strong> (par exemple 192.168.1.20).</li>
-    <li>L'hôte clique sur <strong>Héberger</strong>. Si Windows demande d'autoriser le jeu dans le pare-feu, il accepte pour les réseaux privés (le jeu utilise le port UDP 7777).</li>
-    <li>Les autres joueurs tapent cette adresse IP dans le champ « IP de l'hôte », puis cliquent sur <strong>Rejoindre</strong>.</li>
-  </ol>
-  <p class="fine">Ça ne marche pas ? Vérifie le pare-feu et que tout le monde est sur le même réseau (le Wi-Fi « invités » isole les appareils). Pour jouer à distance, un réseau privé virtuel comme Tailscale fait l'affaire.</p>
 </section>
 
 <section class="feedback" id="avis" aria-labelledby="avis-titre">
   <h2 id="avis-titre">Ton avis compte</h2>
-  <p class="section-lede">Un bug, une idée, un truc qui t'a plu ? Dis-le-nous en deux minutes, sans compte.</p>
+  <p class="section-lede">Un bug, une idée ? Deux minutes, sans compte.</p>
   <p><a class="button" href="https://tally.so/r/8NKvoo" rel="noopener">Donner mon avis</a></p>
 </section>
 
@@ -175,7 +86,6 @@
   <img src="images/parc.webp" alt="" class="footer-img" loading="lazy" width="1920" height="1200">
   <div class="footer-text">
     <p><strong>ESAIP FPS</strong> est un projet d'étudiants, fait avec le moteur Godot 4. Ce n'est pas un produit officiel de l'ESAIP.</p>
-    <p>Un bug ou une idée ? Réponds au <a href="https://tally.so/r/8NKvoo" rel="noopener">formulaire d'avis</a> (aucun compte requis).</p>
   </div>
 </footer>
 
