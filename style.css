@@ -225,14 +225,19 @@ kbd.wider { min-width: 6rem; }
   .plate { padding: 1.3rem; }
 }
 
-/* Réseau local et avis */
-.steps { margin: 1.5rem 0; max-width: var(--mesure); padding-left: 1.4rem; display: grid; gap: 0.9rem; }
-.steps li::marker { font-weight: 700; }
-.steps code { font-family: ui-monospace, Consolas, monospace; background: rgba(255, 255, 255, 0.08); padding: 0.1em 0.4em; border-radius: 4px; }
-.feedback .button { display: inline-block; }
-
-/* Page simplifiée */
-.facts ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.5rem 2.5rem; }
-.facts strong { display: block; font-size: 1.3rem; }
-.facts span { color: var(--texte-doux); }
-.discover { margin: 2.5rem 0 0; font-size: 1.5rem; font-weight: 700; }
+/* Nouveautés : une carte par version, la plus récente en premier */
+.news-list {
+  list-style: none; margin: 2rem 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.2rem;
+}
+.news-list > li {
+  background: var(--ardoise); color: #fff;
+  border-top: 6px solid var(--signal);
+  padding: 1.2rem 1.4rem 1.1rem;
+}
+.news-list > li:first-child { border-top-color: var(--or); }
+.news-tag { color: var(--signal); font-weight: 700; font-size: 0.9rem; margin-bottom: 0.4rem; }
+.news-list h3 { margin-bottom: 0.7rem; }
+.news-list p, .news-list li li { color: #c7d0da; font-size: 0.98rem; }
+.news-list ul { margin: 0; padding-left: 1.1rem; }
+.news-list li li + li { margin-top: 0.4rem; }
